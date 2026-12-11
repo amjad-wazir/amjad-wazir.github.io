@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amjad Hussain | Amazon Connect Solutions Architect</title>
+  <meta name="description" content="Amjad Hussain designs and builds cloud contact centers on AWS: Amazon Connect, Amazon Lex, IVR, intelligent routing and CRM integrations. Co-Founder of CxHyperscalers.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amjad Hussain | Amazon Connect Solutions Architect">
+  <meta property="og:description" content="Cloud contact centers on AWS: Amazon Connect, Lex, IVR, routing and integrations.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <img class="avatar" src="photo.jpg" alt="" width="46" height="46">
+        <span>Amjad Hussain</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Credentials</a>
+        <a href="#contact">Contact</a>
+        <a class="ext" href="https://cxhyperscalers.com/connect-command" target="_blank" rel="noopener">CxHyperscalers</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="fill"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>CX Engineer at <a class="ext" href="https://caylent.com/" target="_blank" rel="noopener">Caylent</a> · Co-Founder, <a class="ext" href="https://cxhyperscalers.com/" target="_blank" rel="noopener">CxHyperscalers</a></span>
+          </p>
+          <h1>Amjad Hussain</h1>
+          <p class="headline">I design and build <em>contact centers</em> on AWS.</p>
+          <p class="lede">Amazon Connect Solutions Architect and CX Engineer. I turn business requirements into IVR, intelligent routing, Amazon Lex self-service and the integrations behind them.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Get in touch</a>
+            <a class="btn btn-ghost" href="#experience">See my experience</a>
+          </div>
+
+          <div class="ivr" aria-label="Quick menu">
+            <p class="ivr-title">Press a key, like any good IVR</p>
+            <div class="ivr-keys">
+              <a href="#experience"><kbd>1</kbd> Experience</a>
+              <a href="#projects"><kbd>2</kbd> Projects</a>
+              <a href="#skills"><kbd>3</kbd> Skills</a>
+              <a href="#certifications"><kbd>4</kbd> Credentials</a>
+              <a href="#contact"><kbd>0</kbd> Talk to me</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="console" id="console">
+          <figcaption class="sr-only">Example of a customer call moving through a contact flow: Amazon Connect answers, Amazon Lex identifies the intent, AWS Lambda fetches data, then the call is either resolved by self-service or queued to an agent.</figcaption>
+          <div class="console-bar">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="console-title">Example call flow</span>
+            <span class="timer" id="callTimer" aria-hidden="true">00:00</span>
+            <button class="console-btn" id="flowToggle" type="button">Pause</button>
+          </div>
+          <div aria-hidden="true">
+            <p class="utterance"><span>Caller</span><q id="utterance">I’d like to book an appointment.</q></p>
+            <ol class="flow">
+              <li class="node" data-node="entry"><small>Amazon Connect</small><strong>Contact arrives</strong></li>
+              <li class="node" data-node="lex"><small>Amazon Lex</small><strong>Understands intent</strong></li>
+              <li class="node" data-node="lambda"><small>AWS Lambda</small><strong>Fetches customer data</strong></li>
+              <li class="branch">
+                <div class="node" data-node="self"><small>Self-service</small><strong>Resolved in the call</strong></div>
+                <div class="node" data-node="agent"><small>Routing</small><strong>Queued to an agent</strong></div>
+              </li>
+            </ol>
+            <p class="flow-status" id="flowStatus">Waiting for a call</p>
+          </div>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <dl class="stats">
+          <div><dt>Years of experience</dt><dd>6+</dd></div>
+          <div><dt>AWS certifications</dt><dd>2×</dd></div>
+          <div><dt>Selected projects</dt><dd>9</dd></div>
+          <div><dt>Migration experience</dt><dd class="small">Avaya → Connect</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">About</p>
+          <h2>From the first ring to the final resolution</h2>
+          <p>I work across the whole customer journey: the call flow a customer hears, the serverless logic behind it, and the APIs that connect it to the business. I work directly with clients and technical teams to build solutions that are secure, reliable and maintainable, and that help agents do better work.</p>
+        </div>
+
+        <div class="cards cards-4">
+          <article class="card reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="16" width="7" height="5" rx="1.5"/><path d="M6.5 8v6a4.500 4.500 0 0 0 4.500 4.500H14"/></svg>
+            <h3>Contact center architecture</h3>
+            <p>End-to-end Amazon Connect design: contact flows, IVR, queues, routing profiles and prompts.</p>
+          </article>
+          <article class="card reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.500h.01M12 10.500h.01M15.500 10.500h.01"/></svg>
+            <h3>Voice bots and self-service</h3>
+            <p>Conversational experiences with Amazon Lex and AWS Lambda that automate routine requests.</p>
+          </article>
+          <article class="card reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg>
+            <h3>Backend and integrations</h3>
+            <p>Node.js and Java Spring Boot services and REST APIs that link CRM and enterprise systems.</p>
+          </article>
+          <article class="card reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M13 6l6 6-6 6"/><path d="M3 6v12"/></svg>
+            <h3>Migration and modernization</h3>
+            <p>Avaya to Amazon Connect transitions, telephony routing changes, number migrations and cutover.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section-alt" id="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Experience</p>
+          <h2>Where I have worked</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="role role-founder reveal">
+            <div class="role-when">Present</div>
+            <div class="role-body">
+              <h3>Co-Founder</h3>
+              <p class="role-org"><a class="ext" href="https://cxhyperscalers.com/" target="_blank" rel="noopener">CxHyperscalers</a></p>
+              <p class="role-desc">Building contact centers on Amazon Connect and helping ISVs and system integrators with AWS co-sell.</p>
+            </div>
+          </li>
+
+          <li class="role reveal">
+            <div class="role-when">Aug 2026 – Present</div>
+            <div class="role-body">
+              <h3>CX Engineer</h3>
+              <p class="role-org"><a class="ext" href="https://caylent.com/" target="_blank" rel="noopener">Caylent</a> <span>Premier AWS Partner</span></p>
+              <ul>
+                <li>Architect and enhance Amazon Connect solutions across multiple client environments.</li>
+                <li>Build serverless contact center workflows with Amazon Lex, Lambda, DynamoDB and Kinesis.</li>
+                <li>Develop Node.js and Java Spring Boot services and REST APIs for CRM and enterprise integrations.</li>
+                <li>Support migrations: telephony routing, number migrations, testing and production cutover.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="role reveal">
+            <div class="role-when">May 2025 – Jul 2026</div>
+            <div class="role-body">
+              <h3>CX Engineer</h3>
+              <p class="role-org"><a class="ext" href="https://pronetx.com/" target="_blank" rel="noopener">Pronetx</a></p>
+              <ul>
+                <li>Delivered Amazon Connect implementations: contact flows, IVR, queues, routing profiles and Lex automation.</li>
+                <li>Integrated Lex, Lambda, Kinesis and DynamoDB for advanced routing and real-time data processing.</li>
+                <li>Engineered Java and Node.js backend services and REST APIs for CRM and internal systems.</li>
+                <li>Supported production environments through incident investigation and troubleshooting.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="role reveal">
+            <div class="role-when">Jan 2024 – May 2025</div>
+            <div class="role-body">
+              <h3>Software Engineer, RTC</h3>
+              <p class="role-org"><a class="ext" href="https://www.expertflow.com/" target="_blank" rel="noopener">Expertflow</a></p>
+              <ul>
+                <li>Built a full contact center platform on FreeSWITCH and FusionPBX with custom IVR, routing and real-time call control.</li>
+                <li>Developed encrypted call recording workflows and agent screen recording for compliance and quality review.</li>
+                <li>Designed REST APIs and Spring Boot services; used Docker to deploy production services.</li>
+                <li>Delivered Amazon Connect client implementations with Lex and database integrations.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="role reveal">
+            <div class="role-when">Oct 2021 – Dec 2023</div>
+            <div class="role-body">
+              <h3>AWS Engineer, Amazon Connect</h3>
+              <p class="role-org"><a class="ext" href="https://www.omningage.cloud/" target="_blank" rel="noopener">Omningage</a></p>
+              <ul>
+                <li>Designed Amazon Connect solutions and complex contact flows for multiple clients.</li>
+                <li>Delivered conversational self-service with Amazon Lex and Lambda-backed workflows.</li>
+                <li>Built Node.js APIs and Lambda functions for enterprise integrations.</li>
+                <li>Managed Amazon RDS instances and secured VPC environments.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="education reveal">
+          <p class="eyebrow">Education</p>
+          <h3>BS Software Engineering</h3>
+          <p>Institute of Management Sciences (IM|Sciences), Pakistan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Projects</p>
+          <h2>Selected work</h2>
+          <p>Contact center products and integrations I have worked on.</p>
+        </div>
+
+        <div class="cards cards-4">
+          <article class="card project project-featured reveal">
+            <div>
+              <a class="tag ext" href="https://cxhyperscalers.com/" target="_blank" rel="noopener">CxHyperscalers</a>
+              <h3>Connect Command</h3>
+              <p>Self-service for Amazon Connect, which I built at <a class="ext" href="https://cxhyperscalers.com/" target="_blank" rel="noopener">CxHyperscalers</a>. Teams update prompts, holidays, business hours and block lists without the AWS console, and can test, approve and undo changes. Supervisors watch queues live and can close departments in one step.</p>
+              <a class="btn btn-primary" href="https://cxhyperscalers.com/connect-command" target="_blank" rel="noopener">View Connect Command</a>
+            </div>
+            <ul class="chips"><li>Prompts and voices</li><li>Holidays and business hours</li><li>Test calls</li><li>Approvals and history</li><li>Live wallboard</li><li>Call insights</li><li>Voicemail</li><li>Teams and Slack alerts</li></ul>
+          </article>
+          <article class="card project reveal">
+            <a class="tag ext" href="https://www.omningage.cloud/" target="_blank" rel="noopener">OMNINGAGE</a>
+            <h3>OMNINGAGE Connect</h3>
+            <p>A contact center solution built on Amazon Connect.</p>
+          </article>
+          <article class="card project reveal">
+            <a class="tag ext" href="https://www.omningage.cloud/" target="_blank" rel="noopener">OMNINGAGE</a>
+            <h3>OMNINGAGE Dashboard</h3>
+            <p>An AWS-based dashboard for the OMNINGAGE platform.</p>
+          </article>
+          <article class="card project reveal">
+            <p class="tag">Integration</p>
+            <h3>CRM integration</h3>
+            <p>Connecting CRM data with <a class="ext" href="https://www.omningage.cloud/" target="_blank" rel="noopener">OMNINGAGE</a> on Amazon Connect.</p>
+          </article>
+          <article class="card project reveal">
+            <p class="tag">Integration</p>
+            <h3>WhatsApp channel</h3>
+            <p>WhatsApp integration with <a class="ext" href="https://www.omningage.cloud/" target="_blank" rel="noopener">OMNINGAGE</a> on Amazon Connect.</p>
+          </article>
+          <article class="card project reveal">
+            <p class="tag">Integration</p>
+            <h3>Voice ID</h3>
+            <p>Voice ID integration with <a class="ext" href="https://www.omningage.cloud/" target="_blank" rel="noopener">OMNINGAGE</a> on Amazon Connect.</p>
+          </article>
+          <article class="card project reveal">
+            <a class="tag ext" href="https://www.expertflow.com/" target="_blank" rel="noopener">ExpertFlow</a>
+            <h3>Voice recording solution</h3>
+            <p>Encrypted call recording using Python and Java Spring Boot.</p>
+          </article>
+          <article class="card project reveal">
+            <a class="tag ext" href="https://www.expertflow.com/" target="_blank" rel="noopener">ExpertFlow</a>
+            <h3>Post-contact survey</h3>
+            <p>Capturing customer feedback once a contact ends.</p>
+          </article>
+          <article class="card project reveal">
+            <p class="tag">Self-service</p>
+            <h3>Appointment application</h3>
+            <p>Appointments handled through Amazon Connect, Amazon Lex and Outlook.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-alt" id="skills">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Skills</p>
+          <h2>My toolkit</h2>
+        </div>
+
+        <div class="skill-groups">
+          <div class="skill-group reveal">
+            <h3>Contact center</h3>
+            <ul class="chips">
+              <li>Amazon Connect</li><li>Contact center architecture</li><li>IVR and intelligent routing</li><li>Omnichannel CX</li><li>Contact center analytics</li><li>Avaya to Connect migration</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Conversational AI</h3>
+            <ul class="chips">
+              <li>Amazon Lex</li><li>Voice bots</li><li>Self-service design</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>AWS</h3>
+            <ul class="chips">
+              <li>Lambda</li><li>DynamoDB</li><li>S3</li><li>Kinesis</li><li>QuickSight</li><li>CloudWatch</li><li>IAM</li><li>VPC</li><li>RDS</li><li>EC2</li><li>CloudFront</li><li>Route 53</li><li>CloudFormation</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Backend and data</h3>
+            <ul class="chips">
+              <li>Node.js</li><li>Java Spring Boot</li><li>Python</li><li>REST APIs</li><li>Microservices</li><li>CRM integrations</li><li>PostgreSQL</li><li>SQL</li><li>Docker</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Voice and telephony</h3>
+            <ul class="chips">
+              <li>VoIP</li><li>FreeSWITCH</li><li>FusionPBX</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section" id="certifications">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Credentials</p>
+          <h2>Certifications and training</h2>
+        </div>
+
+        <div class="cards cards-3">
+          <article class="card cert reveal">
+            <p class="tag">AWS Certified</p>
+            <h3>AWS Certified Cloud Practitioner</h3>
+          </article>
+          <article class="card cert reveal">
+            <p class="tag">AWS Certified</p>
+            <h3>AWS Certified AI Practitioner</h3>
+          </article>
+          <article class="card cert reveal">
+            <p class="tag">Anthropic</p>
+            <h3>Claude Certified</h3>
+          </article>
+        </div>
+
+        <h3 class="sub-head reveal">Training and accreditations</h3>
+        <ul class="training reveal">
+          <li>Amazon Connect Communications Specialist</li>
+          <li>Amazon Connect Developer</li>
+          <li>Amazon Connect Primer</li>
+          <li>AWS Partner: Connect Best Practices</li>
+          <li>AWS Partner: Amazon Connect Technical Course</li>
+          <li>AWS Partner: Accreditation (Technical)</li>
+          <li>AWS Cloud Quest: Cloud Practitioner</li>
+          <li>Java Spring Boot course</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Press 0 to talk to a human.</h2>
+          <p>Want to talk about Amazon Connect, contact center modernization or <a class="ext" href="https://cxhyperscalers.com/" target="_blank" rel="noopener">CxHyperscalers</a>? Send me a message.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:amjadwazir11@gmail.com">Email me</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/amjad-hussain-666044187" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="btn btn-ghost" id="copyEmail" type="button" data-email="amjadwazir11@gmail.com">Copy email</button>
+          </div>
+          <p class="email-text">amjadwazir11@gmail.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Amjad Hussain</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
